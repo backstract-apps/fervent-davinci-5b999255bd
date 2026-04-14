@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: fervent-davinci-5b999255bd-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-6c6553-coll-d01f80067c9c4d42ac500409b05955df/ # e.g. /infallible-naveen-... fervent-davinci-5b999255bd/
+  scaleTargetRef:
+    name: fervent-davinci-5b999255bd-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: fervent-davinci-5b999255bd-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
